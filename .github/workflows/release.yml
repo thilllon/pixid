@@ -32,7 +32,7 @@ jobs:
       # The job caches nothing (`cache: false` here, no pnpm store cache), per
       # npm's trusted-publishing guidance to never cache in release builds: a
       # poisoned cache entry would run with this job's publish permissions.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - run: pnpm install --frozen-lockfile
@@ -58,7 +58,7 @@ jobs:
       # already sits in the package's CHANGELOG.md, and every version bump
       # would create one release per published package.
       - name: Create release PR or publish
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: pnpm release
           create-github-releases: false
