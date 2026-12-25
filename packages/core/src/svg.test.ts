@@ -106,14 +106,14 @@ describe('toSvg', () => {
 describe('toSvg input', () => {
   it('rejects options and anything else that is not icon data', () => {
     for (const fn of [toSvg, toSvgDataURL]) {
-      for (const input of [{ seed: 'alice', scale: 16 }, undefined, null, 'alice']) {
+      for (const input of [{ seed: 'foobar', scale: 16 }, undefined, null, 'foobar']) {
         expect(() => fn(input as never), `${fn.name}(${JSON.stringify(input)})`).toThrow(TypeError);
       }
     }
-    expect(() => toSvg({ seed: 'alice' } as never)).toThrow(
+    expect(() => toSvg({ seed: 'foobar' } as never)).toThrow(
       'toSvg: expected icon data from createIcon()',
     );
-    expect(() => toSvgDataURL({ seed: 'alice' } as never)).toThrow(
+    expect(() => toSvgDataURL({ seed: 'foobar' } as never)).toThrow(
       'toSvgDataURL: expected icon data from createIcon()',
     );
   });

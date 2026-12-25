@@ -48,10 +48,10 @@ const runFail = async (cwd: string, args: string[]) => {
 
 describe.concurrent('@pixid/cli', () => {
   it('writes a PNG named after the seed by default', async ({ cwd }) => {
-    const stdout = await run(cwd, ['--seed', 'alice']);
-    expect(stdout).toContain('alice.png');
-    const bytes = readFileSync(join(cwd, 'alice.png'));
-    expect(new Uint8Array(bytes)).toEqual(toPng(createIcon({ seed: 'alice' }), 16));
+    const stdout = await run(cwd, ['--seed', 'foobar']);
+    expect(stdout).toContain('foobar.png');
+    const bytes = readFileSync(join(cwd, 'foobar.png'));
+    expect(new Uint8Array(bytes)).toEqual(toPng(createIcon({ seed: 'foobar' }), 16));
   });
 
   it('accepts the seed as a positional argument', async ({ cwd }) => {
@@ -131,15 +131,15 @@ describe.concurrent('@pixid/cli', () => {
   });
 
   it('creates missing parent directories for --out', async ({ cwd }) => {
-    await run(cwd, ['--seed', 'alice', '--out', 'avatars/2026/alice.svg']);
-    expect(readFileSync(join(cwd, 'avatars/2026/alice.svg'), 'utf8')).toBe(
-      toSvg(createIcon({ seed: 'alice' }), 16),
+    await run(cwd, ['--seed', 'foobar', '--out', 'avatars/2026/foobar.svg']);
+    expect(readFileSync(join(cwd, 'avatars/2026/foobar.svg'), 'utf8')).toBe(
+      toSvg(createIcon({ seed: 'foobar' }), 16),
     );
   });
 
   it('reports a failed write like invalid input, without a stack trace', async ({ cwd }) => {
     mkdirSync(join(cwd, 'taken'));
-    const stderr = await runFail(cwd, ['--seed', 'alice', '--out', 'taken']);
+    const stderr = await runFail(cwd, ['--seed', 'foobar', '--out', 'taken']);
     expect(stderr).toMatch(/^pixid: EISDIR: /);
     expect(stderr).not.toMatch(/^\s+at /m);
     expect(statSync(join(cwd, 'taken')).isDirectory()).toBe(true);

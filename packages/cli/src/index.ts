@@ -29,7 +29,7 @@ Options:
 Examples:
   npx @pixid/cli
   npx @pixid/cli 0x8ba1f109551bd432803012645ac136ddd64dba72
-  npx @pixid/cli --seed alice --out alice.svg --scale 32
+  npx @pixid/cli --seed foobar --out foobar.svg --scale 32
   npx @pixid/cli --format svg --bgcolor "#ffffff"
 `;
 
