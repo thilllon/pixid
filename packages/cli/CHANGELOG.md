@@ -1,5 +1,14 @@
 # @pixid/cli
 
+## 2.0.1
+
+### Patch Changes
+
+- cb7c577: `pixid --help` uses `foobar` as the seed in its examples.
+- cb7c577: The README uses `foobar` as its example seed: the second example icon, and the `npx @pixid/cli foobar` call in its caption. The icons each seed produces are unchanged.
+- Updated dependencies [cb7c577]
+  - @pixid/core@2.0.1
+
 ## 2.0.0
 
 ### Major Changes
