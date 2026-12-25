@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Resolves the pnpm version from the `packageManager` field in
-      # package.json (pnpm 12.8.0).
+      # package.json (pnpm 12.30.1).
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
