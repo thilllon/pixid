@@ -15,7 +15,7 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@12.8.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build": "pnpm --recursive build",
     "assets": "node assets/generate.ts",

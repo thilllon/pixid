@@ -148,7 +148,7 @@ pnpm workspace with 5 published packages:
 | `@pixid/vue`    | `packages/vue`    |
 | `@pixid/cli`    | `packages/cli`    |
 
-The toolchain is pinned by `mise.toml` (node 24.19.0, pnpm 12.8.0), and
+The toolchain is pinned by `mise.toml` (node 24.19.0, pnpm 12.30.1), and
 `package.json`'s `packageManager` field carries the same pnpm pin. Commands in
 this file are plain `pnpm` and assume mise is activated in the shell
 (`mise activate`), which puts the pinned node and pnpm first on `PATH`.
