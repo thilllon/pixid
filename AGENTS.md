@@ -136,6 +136,15 @@ in `packages/*/CHANGELOG.md`, and npm carries the published artifact. npm record
 provenance for every version the Release workflow publishes; the one version without it
 is `@pixid/vue` 0.2.0, which was published by hand.
 
+To confirm a release, read the registry metadata (`npm view @pixid/<name>@<version> version`,
+or `https://registry.npmjs.org/@pixid%2F<name>`). It lists a new version one to three
+minutes after the workflow logs "Successfully published", and not all five packages at
+the same moment. Do not request a tarball URL (`.../-/<name>-<version>.tgz`), or run `npx`
+or an install of the new version, before the metadata lists it: the registry's CDN caches
+that 404 for about five minutes, and installs of the version fail until it expires. That
+happened to the `core` and `cli` tarballs of 2.0.1, which were probed 55 seconds after
+the publish.
+
 ## Development
 
 pnpm workspace with 5 published packages:
