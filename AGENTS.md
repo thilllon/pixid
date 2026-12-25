@@ -208,6 +208,11 @@ or `types` mapping stops being caught, and vitest and any bundler need the same 
   never by a relative path: npm renders each package page from the README inside that
   package's tarball, and no tarball contains `assets/`. `assets/` sits outside
   `packages/` for that reason.
+- `assets/alice.png` is the one image there that no README shows and `pnpm assets` does
+  not write. Do not delete it: every package README published from 0.2.0 through 2.0.0,
+  when the example seed was `alice`, links to it on `main`, and those links cannot be
+  changed after publishing. That includes the final versions of the deprecated
+  `@pixid/svg` and `@pixid/png`, whose npm pages will never get a newer README.
 - README anchors: the root `README.md` must keep the anchors `#pixidcore`,
   `#pixidcanvas`, `#pixidreact`, `#pixidvue`, and `#cli`. The package READMEs published
   from 0.2.x through 1.1.4 each link to their own one (`@pixid/cli` to `#cli`), and those

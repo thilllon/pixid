@@ -99,14 +99,14 @@ describe('toPng', () => {
 describe('toPng input', () => {
   it('rejects options and anything else that is not icon data', () => {
     for (const fn of [toPng, toPngDataURL]) {
-      for (const input of [{ seed: 'alice', scale: 16 }, undefined, null, 'alice']) {
+      for (const input of [{ seed: 'foobar', scale: 16 }, undefined, null, 'foobar']) {
         expect(() => fn(input as never), `${fn.name}(${JSON.stringify(input)})`).toThrow(TypeError);
       }
     }
-    expect(() => toPng({ seed: 'alice' } as never)).toThrow(
+    expect(() => toPng({ seed: 'foobar' } as never)).toThrow(
       'toPng: expected icon data from createIcon()',
     );
-    expect(() => toPngDataURL({ seed: 'alice' } as never)).toThrow(
+    expect(() => toPngDataURL({ seed: 'foobar' } as never)).toThrow(
       'toPngDataURL: expected icon data from createIcon()',
     );
   });

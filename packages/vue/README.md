@@ -10,13 +10,13 @@ PNG, and canvas, and comes with React and Vue components and a CLI.
 <p align="center">
   <img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/pixid.png" width="64" height="64" alt="identicon for the seed pixid" />
   &nbsp;
-  <img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/alice.png" width="64" height="64" alt="identicon for the seed alice" />
+  <img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/foobar.png" width="64" height="64" alt="identicon for the seed foobar" />
   &nbsp;
   <img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/bob.png" width="64" height="64" alt="identicon for the seed bob" />
 </p>
 <p align="center">
-  <sub>Example output: the icons for the seeds <code>pixid</code>, <code>alice</code>, and <code>bob</code>.<br />
-  The same seed always gives the same icon: <code>npx @pixid/cli alice</code> writes the second one.</sub>
+  <sub>Example output: the icons for the seeds <code>pixid</code>, <code>foobar</code>, and <code>bob</code>.<br />
+  The same seed always gives the same icon: <code>npx @pixid/cli foobar</code> writes the second one.</sub>
 </p>
 
 ## Documentation

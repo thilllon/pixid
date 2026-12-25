@@ -148,7 +148,7 @@
 - 86993a5: Writing the output file no longer crashes with a stack trace:
 
   - `--out` creates missing parent directories, so
-    `npx @pixid/cli alice --out avatars/alice.svg` works without an `avatars/`
+    `npx @pixid/cli foobar --out avatars/foobar.svg` works without an `avatars/`
     directory. It used to die with an uncaught `ENOENT`.
   - A file that cannot be written (`--out` names a directory, a permission is
     missing, a name is too long) is reported as `pixid: <message>` with exit

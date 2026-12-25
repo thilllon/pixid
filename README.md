@@ -14,31 +14,29 @@ What it generates, one icon per seed:
 <table align="center">
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/pixid.png" width="72" alt="identicon for pixid" /></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/alice.png" width="72" alt="identicon for alice" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/foobar.png" width="72" alt="identicon for foobar" /></td>
     <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/bob.png" width="72" alt="identicon for bob" /></td>
   </tr>
   <tr>
     <td align="center"><sub><code>pixid</code></sub></td>
-    <td align="center"><sub><code>alice</code></sub></td>
+    <td align="center"><sub><code>foobar</code></sub></td>
     <td align="center"><sub><code>bob</code></sub></td>
   </tr>
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/eth-d8da6b.png" width="72" alt="identicon for 0xd8da6bf26964af9d7eed9e03e53415d37aa96045" /></td>
     <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/eth-8ba1f1.png" width="72" alt="identicon for 0x8ba1f109551bd432803012645ac136ddd64dba72" /></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/eth-ab5801.png" width="72" alt="identicon for 0xab5801a7d398351b8be11c439e05c5b3259aec9b" /></td>
     <td align="center"><img src="https://raw.githubusercontent.com/thilllon/pixid/main/assets/uuid-550e8400.png" width="72" alt="identicon for 550e8400-e29b-41d4-a716-446655440000" /></td>
   </tr>
   <tr>
     <td align="center"><sub><code>0xd8da6b…96045</code></sub></td>
     <td align="center"><sub><code>0x8ba1f1…dba72</code></sub></td>
-    <td align="center"><sub><code>0xab5801…aec9b</code></sub></td>
     <td align="center"><sub><code>550e8400…440000</code></sub></td>
   </tr>
 </table>
 
 <p align="center">
   <sub>Example output. The label under each icon is its seed. Each is a 128×128 PNG from <code>toPng</code> in <code>@pixid/core</code>, shown at 72 px.<br />
-  The same seed always gives the same icon: <code>npx @pixid/cli alice</code> writes the second one in the top row.</sub>
+  The same seed always gives the same icon: <code>npx @pixid/cli foobar</code> writes the second one in the top row.</sub>
 </p>
 
 ## Install
@@ -50,7 +48,7 @@ npm i @pixid/core     # SVG and PNG, any runtime
 npm i @pixid/canvas   # <canvas>, browsers
 npm i @pixid/react    # <Pixid /> for React 17+
 npm i @pixid/vue      # <Pixid /> for Vue 3.2.40+
-npx @pixid/cli alice  # the command line, nothing installed; see CLI below
+npx @pixid/cli foobar # the command line, nothing installed; see CLI below
 ```
 
 ## Usage
@@ -61,9 +59,9 @@ npx @pixid/cli alice  # the command line, nothing installed; see CLI below
 import { writeFileSync } from 'node:fs';
 import { createIcon, toPng, toPngDataURL, toSvg } from '@pixid/core';
 
-const icon = createIcon({ seed: 'alice' });
-writeFileSync('alice.png', toPng(icon, 16)); // 128×128 px
-writeFileSync('alice.svg', toSvg(icon, 16));
+const icon = createIcon({ seed: 'foobar' });
+writeFileSync('foobar.png', toPng(icon, 16)); // 128×128 px
+writeFileSync('foobar.svg', toSvg(icon, 16));
 const src = toPngDataURL(icon, 16); // 'data:image/png;base64,...'
 ```
 
@@ -78,7 +76,7 @@ With no build step, from a CDN:
 <img id="avatar" width="128" height="128" />
 <script type="module">
   import { createIcon, toSvgDataURL } from 'https://esm.sh/@pixid/core@2';
-  document.getElementById('avatar').src = toSvgDataURL(createIcon({ seed: 'alice' }), 16);
+  document.getElementById('avatar').src = toSvgDataURL(createIcon({ seed: 'foobar' }), 16);
 </script>
 ```
 
@@ -88,7 +86,10 @@ With no build step, from a CDN:
 <img id="avatar" width="128" height="128" />
 <script src="https://cdn.jsdelivr.net/npm/@pixid/canvas@2"></script>
 <script>
-  document.getElementById('avatar').src = pixidCanvas.toCanvasDataURL({ seed: 'alice', scale: 16 });
+  document.getElementById('avatar').src = pixidCanvas.toCanvasDataURL({
+    seed: 'foobar',
+    scale: 16,
+  });
 </script>
 ```
 
@@ -100,8 +101,8 @@ The same file is on unpkg at `https://unpkg.com/@pixid/canvas@2`. Only
 ```ts
 import { createCanvas, renderToCanvas } from '@pixid/canvas';
 
-document.body.append(createCanvas({ seed: 'alice', scale: 8 })); // a new 64×64 canvas
-renderToCanvas(document.querySelector('canvas')!, { seed: 'alice', scale: 8 }); // resized to fit
+document.body.append(createCanvas({ seed: 'foobar', scale: 8 })); // a new 64×64 canvas
+renderToCanvas(document.querySelector('canvas')!, { seed: 'foobar', scale: 8 }); // resized to fit
 ```
 
 These need a DOM. In Node.js, use `toPng` from `@pixid/core`.
@@ -223,12 +224,12 @@ your `PATH`. There is no unscoped `pixid` package on npm, so run it with
 `npx @pixid/cli`. A cold `npx` downloads only `@pixid/cli` and `@pixid/core`.
 
 ```sh
-npx @pixid/cli                                          # random seed -> <uuid>.png
-npx @pixid/cli alice                                    # -> alice.png, 128×128
-npx @pixid/cli alice --out avatars/alice.svg            # -> SVG, format inferred; creates avatars/
-npx @pixid/cli alice -f svg --scale 32                  # -> alice.svg, 256×256
-npx @pixid/cli alice --size 12 --scale 8                # 12×12 cells, 96×96 px
-npx @pixid/cli alice --bgcolor '#ffffff' --color '#111' # fixed palette
+npx @pixid/cli                                           # random seed -> <uuid>.png
+npx @pixid/cli foobar                                    # -> foobar.png, 128×128
+npx @pixid/cli foobar --out avatars/foobar.svg           # -> SVG, format inferred; creates avatars/
+npx @pixid/cli foobar -f svg --scale 32                  # -> foobar.svg, 256×256
+npx @pixid/cli foobar --size 12 --scale 8                # 12×12 cells, 96×96 px
+npx @pixid/cli foobar --bgcolor '#ffffff' --color '#111' # fixed background and foreground
 ```
 
 | Flag                                                    | Default                           | Description                                                                                   |
@@ -253,7 +254,7 @@ integer for SVG as well as PNG, colors are hex strings only, and
   them apart.
 - **Writing.** Missing directories are created and existing files are
   overwritten. Success prints the absolute path and size, such as
-  `/tmp/x/alice.png (4313 bytes)`.
+  `/tmp/x/foobar.png (4313 bytes)`.
 - **Errors.** Invalid input or an unwritable file prints `pixid: <message>` and
   `Run "pixid --help" for usage.` to stderr and exits 1. Nothing is written on
   invalid input.
@@ -276,9 +277,9 @@ integer for SVG as well as PNG, colors are hex strings only, and
 ```ts
 import { createIcon, toPngDataURL } from '@pixid/core';
 
-const icon = createIcon({ seed: 'alice' });
-icon.grid.slice(0, 8); // [1, 0, 1, 2, 2, 1, 0, 1]: 0 bgcolor, 1 color, 2 spotcolor
-icon.color; // [27, 12, 11]
+const icon = createIcon({ seed: 'foobar' });
+icon.grid.slice(0, 8); // [0, 0, 1, 0, 0, 1, 0, 0]: 0 bgcolor, 1 color, 2 spotcolor
+icon.color; // [118, 52, 51]
 toPngDataURL(icon); // 'data:image/png;base64,...', 32×32 at the default scale
 ```
 
@@ -342,7 +343,7 @@ interface CellRun {
 ```ts
 import { toCanvasDataURL } from '@pixid/canvas';
 
-document.querySelector('img')!.src = toCanvasDataURL({ seed: 'alice', scale: 8 });
+document.querySelector('img')!.src = toCanvasDataURL({ seed: 'foobar', scale: 8 });
 ```
 
 - **Invalid scale.** The `RangeError` is thrown before the canvas is resized,
@@ -366,7 +367,7 @@ as `PixidProps`:
 | `...rest` | `SVGProps<SVGSVGElement>` | `className`, `style`, `onClick`, `role`, `aria-*`, ...     |
 
 - **Overrides.** Extra props are spread onto the root `<svg>` after the
-  computed attributes, so `<Pixid seed="alice" width="100%" height="100%" />`
+  computed attributes, so `<Pixid seed="foobar" width="100%" height="100%" />`
   fills a CSS-sized box. `viewBox` can be overridden the same way.
 - **Errors.** The errors in [Options](#options) are thrown while rendering.
 - **Server rendering.** For a given `seed` the markup is the same on server and
@@ -405,7 +406,7 @@ names for running it from a script:
 import { runCli, version } from '@pixid/cli';
 
 console.log(version);
-runCli(['--seed', 'alice', '-o', 'alice.png']); // writes the file, prints the path
+runCli(['--seed', 'foobar', '-o', 'foobar.png']); // writes the file, prints the path
 ```
 
 Importing `@pixid/cli/run` calls `runCli()`; it is the `bin` entry. `runCli` ends the process with `process.exit(1)` on an
@@ -469,8 +470,8 @@ would have had, and a different grid:
 ```ts
 import { createIcon } from '@pixid/core';
 
-createIcon({ seed: 'alice' }).bgcolor; // [44, 38, 18]
-createIcon({ seed: 'alice', color: '#ff0000' }).bgcolor; // [27, 12, 11]
+createIcon({ seed: 'foobar' }).bgcolor; // [16, 227, 125]
+createIcon({ seed: 'foobar', color: '#ff0000' }).bgcolor; // [118, 52, 51]
 ```
 
 To change only one color, replace it on the icon data instead:

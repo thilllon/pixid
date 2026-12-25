@@ -121,25 +121,37 @@ describe('Pixid', () => {
   it('renders the markup the README documents', async () => {
     // Byte for byte what `@pixid/react` renders for the same props; only the
     // two packages' attribute serialization could differ, and it does not.
+    // Same two cases as `@pixid/react`'s test: size 5 is the smallest size at
+    // which the seed `foobar` has a cell in the first row.
     expect(
       await render({
-        seed: 'alice',
-        size: 2,
+        seed: 'foobar',
+        size: 5,
         scale: 24,
         class: 'avatar',
         role: 'img',
-        'aria-label': 'alice',
+        'aria-label': 'foobar',
       }),
     ).toBe(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 2 2" ' +
-        'shape-rendering="crispEdges" class="avatar" role="img" aria-label="alice">' +
-        '<rect width="2" height="2" fill="rgb(44,38,18)"></rect>' +
-        '<rect x="0" y="0" width="2" height="1" fill="rgb(27,12,11)"></rect></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 5 5" ' +
+        'shape-rendering="crispEdges" class="avatar" role="img" aria-label="foobar">' +
+        '<rect width="5" height="5" fill="rgb(16,227,125)"></rect>' +
+        '<rect x="2" y="0" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="1" y="1" width="3" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="0" y="2" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="2" y="2" width="1" height="1" fill="rgb(169,25,68)"></rect>' +
+        '<rect x="4" y="2" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="1" y="3" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="2" y="3" width="1" height="1" fill="rgb(169,25,68)"></rect>' +
+        '<rect x="3" y="3" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="2" y="4" width="1" height="1" fill="rgb(118,52,51)"></rect></svg>',
     );
-    expect(await render({ seed: 'alice', size: 2, width: '100%', height: '100%' })).toBe(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 2 2" ' +
-        'shape-rendering="crispEdges"><rect width="2" height="2" fill="rgb(44,38,18)"></rect>' +
-        '<rect x="0" y="0" width="2" height="1" fill="rgb(27,12,11)"></rect></svg>',
+    expect(await render({ seed: 'foobar', size: 3, width: '100%', height: '100%' })).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 3 3" ' +
+        'shape-rendering="crispEdges"><rect width="3" height="3" fill="rgb(16,227,125)"></rect>' +
+        '<rect x="0" y="1" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="2" y="1" width="1" height="1" fill="rgb(118,52,51)"></rect>' +
+        '<rect x="0" y="2" width="3" height="1" fill="rgb(118,52,51)"></rect></svg>',
     );
   });
 

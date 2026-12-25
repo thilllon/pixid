@@ -71,9 +71,9 @@
   ```ts
   import { createIcon, toPng, toSvg } from '@pixid/core';
 
-  const icon = createIcon({ seed: 'alice' });
-  toSvg(icon); // was toSvg({ seed: 'alice' }) from @pixid/svg
-  toPng(icon, 16); // was toPng({ seed: 'alice', scale: 16 }) from @pixid/png
+  const icon = createIcon({ seed: 'foobar' });
+  toSvg(icon); // was toSvg({ seed: 'foobar' }) from @pixid/svg
+  toPng(icon, 16); // was toPng({ seed: 'foobar', scale: 16 }) from @pixid/png
   ```
 
   `toSvgDataURL(options)` and `toPngDataURL(options)` become `toSvgDataURL(createIcon(options), scale)` and `toPngDataURL(createIcon(options), scale)`, and `iconToSvg` and `iconToPng` are the new `toSvg` and `toPng`. Passing options instead of icon data throws a `TypeError` that names the new form. `@pixid/svg` and `@pixid/png` are discontinued. A bundle that imports only `createIcon` does not grow, and one that uses only `toSvg` leaves the PNG encoder out; the input check adds under 0.1 kB to each renderer.
